@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MCP Connect - The ultimate desktop tool for managing Model Context Protocol (MCP) server configurations. Connect AI assistants to your favorite services securely.">
+    <meta name="keywords" content="MCP, Model Context Protocol, AI, Claude, LLM, Integration, Desktop App">
+    <title>MCP Connect - Secure MCP Configuration Tool</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        }
+        .glow {
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold">MCP Connect</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition">Features</a>
+                    <a href="#integrations" class="text-gray-300 hover:text-white transition">Integrations</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white transition">Pricing</a>
+                    <a href="#download" class="bg-primary hover:bg-primary/80 px-6 py-2 rounded-lg font-medium transition">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center px-4 py-2 bg-primary/20 rounded-full text-primary text-sm font-medium mb-6">
+                        <span class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+                        Windows Available Now | Mac & Linux Coming Soon
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Connect Your AI to
+                        <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Everything</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                        The ultimate desktop tool for managing Model Context Protocol (MCP) servers.
+                        Securely connect Claude, Cursor, and other AI assistants to Stripe, GitHub,
+                        Supabase, Firebase, Unity, and 30+ services.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openModal('choice')" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 px-8 py-4 rounded-xl font-semibold text-lg transition flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Get Started Free
+                        </button>
+                        <a href="#features" class="border border-white/20 hover:border-white/40 px-8 py-4 rounded-xl font-semibold text-lg transition">
+                            Learn More
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-6 text-sm text-gray-400">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            3-day free trial
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            No credit card required
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Local storage
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-2 glow animate-float">
+                        <div class="bg-slate-950 rounded-xl overflow-hidden">
+                            <div class="flex items-center space-x-2 px-4 py-3 bg-slate-900/50">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                <span class="ml-4 text-sm text-gray-400">MCP Connect</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                            <span class="text-purple-400">S</span>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium">Stripe</div>
+                                            <div class="text-sm text-gray-500">Connected</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gray-500/20 rounded-lg flex items-center justify-center">
+                                            <span class="text-gray-400">G</span>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium">GitHub</div>
+                                            <div class="text-sm text-gray-500">Connected</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                            <span class="text-orange-400">F</span>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium">Firebase</div>
+                                            <div class="text-sm text-gray-500">Connected</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Why MCP Connect?</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Everything you need to supercharge your AI workflow with secure,
+                    local-first MCP server management.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">100% Local Storage</h3>
+                    <p class="text-gray-400">
+                        All your API keys and credentials are stored securely on your machine.
+                        Nothing is ever sent to our servers.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-secondary/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">30+ Integrations</h3>
+                    <p class="text-gray-400">
+                        Pre-configured integrations for Stripe, GitHub, Supabase, Firebase,
+                        Unity, PostgreSQL, MongoDB, and many more.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure by Design</h3>
+                    <p class="text-gray-400">
+                        OS-level credential storage using Keychain (Mac) and Credential Manager (Windows).
+                        Your secrets stay secret.
+                    </p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Multi-Client Support</h3>
+                    <p class="text-gray-400">
+                        Works with Claude Desktop, Cursor, VS Code, Continue, and any MCP-compatible client.
+                        One configuration, everywhere.
+                    </p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-yellow-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Tool Profiles</h3>
+                    <p class="text-gray-400">
+                        Curated profiles for Coding, Frontend, Backend, DevOps, Data Science,
+                        and more. Get started in seconds.
+                    </p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-2xl p-8 card-glow transition">
+                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lifetime Updates</h3>
+                    <p class="text-gray-400">
+                        Pay once, get updates forever. New integrations, features, and improvements
+                        delivered automatically.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="py-20 px-6 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Popular Integrations</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Connect to the services you already use. More integrations added regularly.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">💳</div>
+                    <div class="font-medium">Stripe</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🐙</div>
+                    <div class="font-medium">GitHub</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🗄️</div>
+                    <div class="font-medium">Supabase</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🔥</div>
+                    <div class="font-medium">Firebase</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🎮</div>
+                    <div class="font-medium">Unity</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🐘</div>
+                    <div class="font-medium">PostgreSQL</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🍃</div>
+                    <div class="font-medium">MongoDB</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">📁</div>
+                    <div class="font-medium">Filesystem</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">💬</div>
+                    <div class="font-medium">Slack</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">📝</div>
+                    <div class="font-medium">Notion</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <div class="font-medium">Figma</div>
+                </div>
+                <div class="bg-slate-800/50 border border-white/10 rounded-xl p-6 text-center hover:border-primary/50 transition">
+                    <div class="text-3xl mb-3">➕</div>
+                    <div class="font-medium text-gray-400">30+ More</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Choose Your Plan</h2>
+                <p class="text-xl text-gray-400">
+                    Start with a free trial, upgrade when you're ready.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Trial -->
+                <div class="bg-slate-800/30 border border-white/10 rounded-3xl p-8 relative">
+                    <div class="absolute top-4 right-4 bg-blue-500 px-3 py-1 rounded-full text-xs font-medium">
+                        FREE
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">3-Day Trial</h3>
+                    <div class="text-4xl font-bold mb-1">$0</div>
+                    <div class="text-gray-400 mb-6">No credit card required</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Full access to all features
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            All 30+ integrations
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Multi-client support
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <svg class="w-5 h-5 text-gray-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                            Expires after 3 days
+                        </li>
+                    </ul>
+                    <button onclick="openModal('trial')" class="w-full bg-slate-700 hover:bg-slate-600 py-4 rounded-xl font-semibold text-lg transition">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Lifetime -->
+                <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border-2 border-primary/50 rounded-3xl p-8 relative">
+                    <div class="absolute top-4 right-4 bg-primary px-3 py-1 rounded-full text-xs font-medium">
+                        BEST VALUE
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Lifetime License</h3>
+                    <div class="text-4xl font-bold mb-1">$15 <span class="text-lg font-normal text-gray-400">USD</span></div>
+                    <div class="text-gray-400 mb-6">One-time payment, forever</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Full access to all features
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            All 30+ integrations
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Lifetime updates included
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Priority support
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <svg class="w-5 h-5 text-green-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Mac & Linux when available
+                        </li>
+                    </ul>
+                    <button onclick="openModal('purchase')" class="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 py-4 rounded-xl font-semibold text-lg transition">
+                        Buy Lifetime License
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-20 px-6 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Ready to Get Started?</h2>
+            <p class="text-xl text-gray-400 mb-10">
+                Download MCP Connect and supercharge your AI workflow today.
+            </p>
+            <div class="grid md:grid-cols-3 gap-6 mb-10">
+                <!-- Windows -->
+                <div class="bg-slate-800/50 border border-primary/50 rounded-2xl p-8">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2">Windows</h3>
+                    <p class="text-gray-400 text-sm mb-4">Windows 10/11 (64-bit)</p>
+                    <button onclick="openModal('choice')" class="w-full bg-primary hover:bg-primary/80 px-6 py-3 rounded-lg font-medium transition">
+                        Get Started
+                    </button>
+                </div>
+                <!-- Mac -->
+                <div class="bg-slate-800/50 border border-white/10 rounded-2xl p-8 opacity-60">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2">macOS</h3>
+                    <p class="text-gray-400 text-sm mb-4">Coming Soon</p>
+                    <button disabled class="w-full bg-gray-700 px-6 py-3 rounded-lg font-medium cursor-not-allowed">
+                        Coming Soon
+                    </button>
+                </div>
+                <!-- Linux -->
+                <div class="bg-slate-800/50 border border-white/10 rounded-2xl p-8 opacity-60">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.002c-.06-.135-.12-.2-.246-.334-.57-.457-1.143-.6-1.701-.735-.167-.042-.265-.07-.37-.135v.003h.003c-.121-.064-.196-.135-.262-.334-.14-.465-.163-.932-.156-1.472v.003c.005-.267.024-.465-.06-.735-.082-.266-.18-.465-.4-.6-.13-.133-.19-.168-.266-.266-.025-.067-.017-.135 0-.198.02-.066.048-.066.075-.2.026-.066.025-.133.055-.2.014-.06.034-.12.054-.18.116.028.23.062.35.102.5.146.9.399 1.156.733.125.2.178.333.142.534-.037.2-.04.269-.074.467v.005l-.003.004c-.096.192-.163.465-.163.735 0 .266.058.533.156.733v.001l.002.003c.102.2.236.465.453.668.248.2.546.4.9.467.266.067.52.065.64-.066.26-.336.024-.669-.233-1.004-.156-.199-.34-.399-.505-.533-.168-.133-.27-.266-.282-.467-.003-.2.012-.267.1-.534.041-.133.072-.266.03-.534a1.42 1.42 0 00-.295-.599 2.082 2.082 0 00-.646-.465c-.2-.132-.384-.199-.51-.265a.743.743 0 01-.25-.198c-.022-.067-.033-.2 0-.334.045-.201.117-.332.18-.467.04-.068.078-.135.108-.2.08-.067.166-.067.283-.067.104 0 .182.002.278.068.26.2.393.467.547.667.182.2.323.333.508.533l.02.02.004.004.018.02.003-.003c.14.134.289.2.5.132.185-.063.357-.132.504-.265.145-.135.285-.27.375-.467l.004-.005c.113-.201.172-.333.21-.468a1.49 1.49 0 00.042-.599c-.033-.2-.116-.398-.248-.599-.17-.26-.346-.466-.553-.599-.126-.1-.225-.2-.284-.332-.058-.134-.036-.267.056-.467.076-.135.206-.331.385-.332.18 0 .356.133.537.465.27.467.396 1.004.453 1.472.057.534-.025 1.068-.202 1.536-.102.267-.222.465-.42.6a.96.96 0 01-.635.2c-.2-.002-.381-.067-.579-.2a2.76 2.76 0 01-.538-.467c-.09-.133-.156-.2-.207-.333a4.312 4.312 0 00.108.4c.016.067.028.135.033.202.057.4.017.733-.106 1-.13.267-.336.465-.621.6-.283.133-.616.2-1.001.2-.38 0-.741-.067-1.05-.2-.31-.134-.521-.333-.649-.6-.127-.267-.158-.6-.097-1 .032-.2.089-.399.172-.599-.014-.003-.027-.008-.041-.013a1.04 1.04 0 01-.57-.735c-.07-.2-.065-.465 0-.734.063-.267.159-.533.292-.733a3.69 3.69 0 00-.33.2 1.754 1.754 0 00-.478.532c-.14.2-.225.4-.26.6-.04.2-.03.399.024.531.026.068.04.137.042.207.01.136.02.268.013.4-.004.065-.01.132-.01.198 0 .133.018.267.055.4.09.334.288.6.593.8.32.2.727.333 1.249.333.516 0 .94-.133 1.247-.333.31-.2.492-.466.587-.8.043-.134.054-.267.047-.4l-.004-.133a1.166 1.166 0 00-.047-.266 1.83 1.83 0 00-.18-.467c.08.003.16.022.237.064.14.067.248.2.336.4z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2">Linux</h3>
+                    <p class="text-gray-400 text-sm mb-4">Coming Soon</p>
+                    <button disabled class="w-full bg-gray-700 px-6 py-3 rounded-lg font-medium cursor-not-allowed">
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+            <p class="text-gray-500 text-sm">
+                By downloading, you agree to our <a href="terms.html" class="text-primary hover:underline">Terms of Use</a>
+                and <a href="privacy.html" class="text-primary hover:underline">Privacy Policy</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-br from-green-900/20 to-slate-900/50 border border-green-500/30 rounded-3xl p-10">
+                <div class="flex items-start space-x-6">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Your Security is Our Priority</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span><strong>100% Local Storage:</strong> All credentials and API keys are stored on your machine only.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span><strong>OS-Level Security:</strong> Uses Windows Credential Manager and macOS Keychain.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span><strong>No Telemetry:</strong> We don't collect usage data or analytics.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">MCP Connect</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md">
+                        The secure desktop tool for managing Model Context Protocol servers.
+                        Connect your AI assistants to the services you use every day.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#integrations" class="hover:text-white transition">Integrations</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#download" class="hover:text-white transition">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-white transition">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2025 MCP Connect. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Built with care for the AI developer community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Backdrop -->
+    <div id="modalBackdrop" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+
+        <!-- Choice Modal -->
+        <div id="choiceModal" class="hidden bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full p-8 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-2">Get MCP Connect</h2>
+            <p class="text-gray-400 mb-6">Choose how you'd like to get started:</p>
+
+            <div class="space-y-4">
+                <button onclick="openModal('trial')" class="w-full bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl p-5 text-left transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl font-semibold">Free Trial</span>
+                                <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full">3 DAYS</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-1">Try all features free, no credit card required</p>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <button onclick="openModal('purchase')" class="w-full bg-gradient-to-r from-primary/20 to-secondary/20 hover:from-primary/30 hover:to-secondary/30 border border-primary/50 rounded-xl p-5 text-left transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl font-semibold">Lifetime License</span>
+                                <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full">$15</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-1">One-time payment, updates forever</p>
+                        </div>
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Trial Modal -->
+        <div id="trialModal" class="hidden bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full p-8 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-2xl font-bold">Start Free Trial</h2>
+                <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">3 DAYS</span>
+            </div>
+            <p class="text-gray-400 mb-6">Enter your details to receive your trial license key via email.</p>
+
+            <form id="trialForm" onsubmit="submitTrialForm(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" name="name" required
+                            class="w-full bg-slate-800 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500"
+                            placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" name="email" required
+                            class="w-full bg-slate-800 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500"
+                            placeholder="john@example.com">
+                    </div>
+                </div>
+
+                <div id="trialError" class="hidden mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm"></div>
+
+                <button type="submit" id="trialSubmitBtn" class="w-full mt-6 bg-gradient-to-r from-primary to-secondary hover:opacity-90 py-4 rounded-xl font-semibold text-lg transition flex items-center justify-center">
+                    <span id="trialBtnText">Get Trial License & Download</span>
+                    <div id="trialSpinner" class="hidden spinner ml-3"></div>
+                </button>
+
+                <p class="text-gray-500 text-xs text-center mt-4">
+                    By continuing, you agree to our <a href="terms.html" class="text-primary hover:underline">Terms</a> and <a href="privacy.html" class="text-primary hover:underline">Privacy Policy</a>.
+                </p>
+            </form>
+        </div>
+
+        <!-- Purchase Modal -->
+        <div id="purchaseModal" class="hidden bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full p-8 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-2xl font-bold">Lifetime License</h2>
+                <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">$15</span>
+            </div>
+            <p class="text-gray-400 mb-6">Enter your details to proceed to secure payment.</p>
+
+            <form id="purchaseForm" onsubmit="submitPurchaseForm(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" name="name" required
+                            class="w-full bg-slate-800 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500"
+                            placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" name="email" required
+                            class="w-full bg-slate-800 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500"
+                            placeholder="john@example.com">
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-slate-800/50 rounded-xl">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-400">Lifetime License</span>
+                        <span>$15.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2 pt-2 border-t border-white/10 font-semibold">
+                        <span>Total</span>
+                        <span class="text-lg">$15.00 USD</span>
+                    </div>
+                </div>
+
+                <div id="purchaseError" class="hidden mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm"></div>
+
+                <button type="submit" id="purchaseSubmitBtn" class="w-full mt-6 bg-gradient-to-r from-primary to-secondary hover:opacity-90 py-4 rounded-xl font-semibold text-lg transition flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span id="purchaseBtnText">Continue to Payment</span>
+                    <div id="purchaseSpinner" class="hidden spinner ml-3"></div>
+                </button>
+
+                <div class="flex items-center justify-center gap-4 mt-4 text-gray-500 text-xs">
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Secure Payment
+                    </span>
+                    <span>Powered by Stripe</span>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="hidden bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full p-8 relative text-center">
+            <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Success!</h2>
+            <p id="successMessage" class="text-gray-400 mb-6">Your trial license key has been sent to your email.</p>
+
+            <div class="bg-slate-800 rounded-xl p-4 mb-6">
+                <p class="text-sm text-gray-400 mb-2">Check your inbox for:</p>
+                <p id="successEmail" class="text-primary font-medium">john@example.com</p>
+            </div>
+
+            <a href="https://github.com/JohnnyB90/mcp-connect-releases/releases/latest/download/MCP.Connect.Setup.1.2.2.exe" id="downloadBtn" class="inline-flex items-center justify-center w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 py-4 rounded-xl font-semibold text-lg transition">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download MCP Connect
+            </a>
+
+            <button onclick="closeModal()" class="w-full mt-4 text-gray-400 hover:text-white py-2 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Supabase Edge Function URL
+        const SUPABASE_URL = 'https://hfzxubzsqrmicemfppyb.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhmenh1YnpzcXJtaWNlbWZwcHliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMwNjY3NDMsImV4cCI6MjA0ODY0Mjc0M30.E6zBJetYQJHuliWx5EFgOL7jmFOqlwLG7lkqO9FZdwY';
+
+        // Modal Management
+        function openModal(type) {
+            document.getElementById('modalBackdrop').classList.remove('hidden');
+            document.getElementById('choiceModal').classList.add('hidden');
+            document.getElementById('trialModal').classList.add('hidden');
+            document.getElementById('purchaseModal').classList.add('hidden');
+            document.getElementById('successModal').classList.add('hidden');
+
+            if (type === 'choice') {
+                document.getElementById('choiceModal').classList.remove('hidden');
+            } else if (type === 'trial') {
+                document.getElementById('trialModal').classList.remove('hidden');
+            } else if (type === 'purchase') {
+                document.getElementById('purchaseModal').classList.remove('hidden');
+            } else if (type === 'success') {
+                document.getElementById('successModal').classList.remove('hidden');
+            }
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('modalBackdrop').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Trial Form Submission
+        async function submitTrialForm(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const name = formData.get('name');
+            const email = formData.get('email');
+
+            const submitBtn = document.getElementById('trialSubmitBtn');
+            const btnText = document.getElementById('trialBtnText');
+            const spinner = document.getElementById('trialSpinner');
+            const errorDiv = document.getElementById('trialError');
+
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Creating your trial...';
+            spinner.classList.remove('hidden');
+            errorDiv.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/request-trial`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({ email, name })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Show success modal
+                    document.getElementById('successMessage').textContent =
+                        'Your 3-day trial license key has been sent to your email. Download MCP Connect below to get started!';
+                    document.getElementById('successEmail').textContent = email;
+                    openModal('success');
+                } else {
+                    throw new Error(data.error || 'Failed to create trial');
+                }
+            } catch (error) {
+                errorDiv.textContent = error.message || 'Something went wrong. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Get Trial License & Download';
+                spinner.classList.add('hidden');
+            }
+        }
+
+        // Check for payment success redirect
+        async function checkPaymentSuccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paymentStatus = urlParams.get('payment');
+            const sessionId = urlParams.get('session_id');
+
+            if (paymentStatus === 'success' && sessionId) {
+                // Clear URL params
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Show loading state
+                openModal('success');
+                document.getElementById('successMessage').textContent = 'Retrieving your license key...';
+                document.getElementById('successEmail').textContent = 'Please wait...';
+
+                // Poll for license key (webhook may take a moment)
+                let attempts = 0;
+                const maxAttempts = 10;
+
+                const checkLicense = async () => {
+                    try {
+                        const response = await fetch(`${SUPABASE_URL}/functions/v1/get-license-by-session`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                            },
+                            body: JSON.stringify({ sessionId })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            document.getElementById('successMessage').innerHTML =
+                                `Thank you for your purchase! Your lifetime license key is:<br><br>` +
+                                `<code class="bg-slate-800 px-4 py-2 rounded-lg text-lg font-mono text-primary">${data.licenseKey}</code><br><br>` +
+                                `We've also sent it to your email for safekeeping.`;
+                            document.getElementById('successEmail').textContent = data.email;
+                        } else if (data.pending && attempts < maxAttempts) {
+                            attempts++;
+                            setTimeout(checkLicense, 2000);
+                        } else {
+                            document.getElementById('successMessage').textContent =
+                                'Your payment was successful! Your license key will be sent to your email shortly.';
+                            document.getElementById('successEmail').textContent = 'Check your inbox';
+                        }
+                    } catch (error) {
+                        document.getElementById('successMessage').textContent =
+                            'Your payment was successful! Your license key will be sent to your email shortly.';
+                        document.getElementById('successEmail').textContent = 'Check your inbox';
+                    }
+                };
+
+                await checkLicense();
+            } else if (paymentStatus === 'cancelled') {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', checkPaymentSuccess);
+
+        // Purchase Form Submission
+        async function submitPurchaseForm(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const name = formData.get('name');
+            const email = formData.get('email');
+
+            const submitBtn = document.getElementById('purchaseSubmitBtn');
+            const btnText = document.getElementById('purchaseBtnText');
+            const spinner = document.getElementById('purchaseSpinner');
+            const errorDiv = document.getElementById('purchaseError');
+
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Redirecting to payment...';
+            spinner.classList.remove('hidden');
+            errorDiv.classList.add('hidden');
+
+            try {
+                // Create Stripe checkout session
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/create-checkout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({ email, name })
+                });
+
+                const data = await response.json();
+
+                if (data.url) {
+                    // Redirect to Stripe checkout
+                    window.location.href = data.url;
+                } else {
+                    throw new Error(data.error || 'Failed to create checkout session');
+                }
+            } catch (error) {
+                errorDiv.textContent = error.message || 'Something went wrong. Please try again.';
+                errorDiv.classList.remove('hidden');
+                submitBtn.disabled = false;
+                btnText.textContent = 'Continue to Payment';
+                spinner.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

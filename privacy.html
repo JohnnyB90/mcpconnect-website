@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MCP Connect Privacy Policy - Learn how we protect your data and privacy.">
+    <title>Privacy Policy - MCP Connect</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold">MCP Connect</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#features" class="text-gray-300 hover:text-white transition">Features</a>
+                    <a href="index.html#pricing" class="text-gray-300 hover:text-white transition">Pricing</a>
+                    <a href="index.html#download" class="bg-primary hover:bg-primary/80 px-6 py-2 rounded-lg font-medium transition">Download</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold mb-4">Privacy Policy</h1>
+            <p class="text-gray-400 mb-8">Last updated: December 9, 2025</p>
+
+            <div class="prose prose-invert max-w-none space-y-8">
+
+                <section class="bg-slate-800/30 border border-white/10 rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold mb-4 text-primary">Our Commitment to Privacy</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        MCP Connect is designed with privacy as a core principle. We believe your data belongs to you and only you.
+                        This privacy policy explains how MCP Connect handles your information - the short version is:
+                        <strong class="text-white">we don't collect or store any of your personal data or credentials</strong>.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">1. Information We DO NOT Collect</h2>
+                    <p class="text-gray-300 mb-4">MCP Connect is a local-first desktop application. We do not collect:</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>API keys, tokens, or credentials for any service</li>
+                        <li>Your MCP server configurations</li>
+                        <li>Usage analytics or telemetry data</li>
+                        <li>Personal information such as name, email, or address</li>
+                        <li>Information about the services you connect to</li>
+                        <li>File contents or data accessed through MCP servers</li>
+                        <li>Your computer's unique identifiers (except for license validation)</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">2. Data Stored Locally on Your Device</h2>
+                    <p class="text-gray-300 mb-4">All data is stored exclusively on your local machine:</p>
+
+                    <div class="bg-slate-800/50 rounded-xl p-6 mb-4">
+                        <h3 class="text-lg font-medium mb-3 text-green-400">Credentials & API Keys</h3>
+                        <p class="text-gray-300">
+                            Stored securely using your operating system's native credential manager:
+                        </p>
+                        <ul class="list-disc list-inside text-gray-400 mt-2 ml-4">
+                            <li>Windows: Windows Credential Manager</li>
+                            <li>macOS: Keychain (coming soon)</li>
+                            <li>Linux: Secret Service API (coming soon)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-800/50 rounded-xl p-6 mb-4">
+                        <h3 class="text-lg font-medium mb-3 text-blue-400">Configuration Files</h3>
+                        <p class="text-gray-300">
+                            MCP server configurations are stored in standard JSON files in your project directories or user home folder.
+                            These files remain on your machine and are never transmitted to any external servers.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/50 rounded-xl p-6">
+                        <h3 class="text-lg font-medium mb-3 text-purple-400">Application Settings</h3>
+                        <p class="text-gray-300">
+                            Preferences such as window size, selected theme, and tool profiles are stored locally in standard
+                            application data directories.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">3. License Validation</h2>
+                    <p class="text-gray-300 mb-4">
+                        To validate your license, MCP Connect communicates with our license server. This process involves:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>Your license key (provided at purchase)</li>
+                        <li>A machine identifier (derived from hardware, used only for license activation limits)</li>
+                    </ul>
+                    <p class="text-gray-300 mt-4">
+                        We do NOT collect your IP address, location, or any personally identifiable information during license validation.
+                        The machine identifier cannot be used to identify you personally.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">4. Automatic Updates</h2>
+                    <p class="text-gray-300">
+                        MCP Connect checks for updates via GitHub Releases. This involves a standard HTTPS request to GitHub's servers
+                        to check if a newer version is available. No personal information is transmitted during this process.
+                        You can disable automatic updates in the application settings.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">5. Third-Party Services</h2>
+                    <p class="text-gray-300 mb-4">
+                        When you configure and use MCP integrations, you are connecting directly to third-party services
+                        (such as Stripe, GitHub, Firebase, etc.). MCP Connect facilitates these connections but:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>Does not proxy or intercept your communications with these services</li>
+                        <li>Does not store or log any data exchanged with these services</li>
+                        <li>Does not have access to your accounts on these platforms</li>
+                    </ul>
+                    <p class="text-gray-300 mt-4">
+                        Your use of third-party services is governed by their respective privacy policies and terms of service.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">6. Data Security</h2>
+                    <p class="text-gray-300 mb-4">
+                        We implement industry-standard security practices:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>All sensitive credentials are stored using OS-level encrypted storage</li>
+                        <li>The application is code-signed to prevent tampering</li>
+                        <li>No network communication occurs except for license validation and update checks</li>
+                        <li>Application binaries are protected against reverse engineering</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">7. Children's Privacy</h2>
+                    <p class="text-gray-300">
+                        MCP Connect is a developer tool not intended for use by children under 13 years of age.
+                        We do not knowingly collect any information from children.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">8. Changes to This Policy</h2>
+                    <p class="text-gray-300">
+                        We may update this privacy policy from time to time. Any changes will be posted on this page with an
+                        updated revision date. We encourage you to review this policy periodically.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">9. Your Rights</h2>
+                    <p class="text-gray-300 mb-4">
+                        Since we don't collect your personal data, traditional data subject rights (access, deletion, portability)
+                        don't apply in the usual sense. However:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>You can delete all local data by uninstalling the application</li>
+                        <li>You can clear stored credentials from your OS credential manager</li>
+                        <li>You can delete configuration files from your filesystem</li>
+                        <li>You can request deletion of your license information from our records</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">10. Contact Us</h2>
+                    <p class="text-gray-300">
+                        If you have any questions about this privacy policy or our privacy practices, please contact us through
+                        our GitHub repository or support channels.
+                    </p>
+                </section>
+
+                <section class="bg-green-900/20 border border-green-500/30 rounded-2xl p-8 mt-8">
+                    <div class="flex items-start space-x-4">
+                        <svg class="w-8 h-8 text-green-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2 text-green-400">Summary</h3>
+                            <p class="text-gray-300">
+                                MCP Connect is a privacy-first application. Your API keys, credentials, and configurations never leave your machine.
+                                We don't collect analytics, telemetry, or personal data. The only external communication is for license validation
+                                and checking for updates.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2025 MCP Connect. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="privacy.html" class="text-primary">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-white transition">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
